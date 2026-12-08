@@ -1,0 +1,27 @@
+name: Check gh skill install index
+
+# Fails when docs/gh-skill-index.md no longer matches the SKILL.md files on disk.
+# See scripts/generate-gh-skill-index.sh and issue #55.
+
+on:
+  pull_request:
+    paths:
+      - '**/SKILL.md'
+      - 'scripts/generate-gh-skill-index.sh'
+      - 'docs/gh-skill-index.md'
+      - '.github/workflows/check-gh-skill-index.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**/SKILL.md'
+      - 'scripts/generate-gh-skill-index.sh'
+      - 'docs/gh-skill-index.md'
+  workflow_dispatch:
+
+jobs:
+  check-gh-skill-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify one-line install index is in sync
+        run: bash scripts/generate-gh-skill-index.sh --check

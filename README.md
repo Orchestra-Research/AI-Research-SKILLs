@@ -141,6 +141,31 @@ Install skill categories directly using the **Claude Code CLI**:
 
 </details>
 
+<details>
+<summary><b>GitHub CLI <code>gh skill</code> (Preview)</b></summary>
+
+The GitHub CLI can install Agent Skills directly from a repository. This is a
+preview feature; see the [CLI manual](https://cli.github.com/manual/gh_skill)
+and the [Agent Skills specification](https://agentskills.io/specification).
+No `skills.json` manifest is involved.
+
+Skills in this repository live at `NN-category/<skill>/SKILL.md`, a layout that
+predates the `skills/*/SKILL.md` discovery convention. Consequently,
+`gh skill install Orchestra-Research/AI-Research-SKILLs` alone discovers only
+the root-level `0-autoresearch-skill`. Pass the exact `SKILL.md` path to install
+any skill in one line:
+
+```bash
+gh skill install Orchestra-Research/AI-Research-SKILLs 0-autoresearch-skill/SKILL.md --agent claude-code
+gh skill install Orchestra-Research/AI-Research-SKILLs 06-post-training/grpo-rl-training/SKILL.md --agent claude-code
+```
+
+The generated [gh skill install index](docs/gh-skill-index.md) lists the command
+for all 98 skills. `gh skill list` lists locally installed skills and does not
+take a repository argument.
+
+</details>
+
 ### All 23 Categories (98 Skills)
 
 | Category | Skills | Included |
