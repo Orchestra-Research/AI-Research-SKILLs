@@ -1,0 +1,19 @@
+# SkillAttest waivers: findings a person reviewed and judged acceptable.
+# Each entry names one rule, the exact files and why. SKILL.md files can
+# never be waived, and every waiver is listed in each scan report.
+# Delete an entry to make the scan fail on it again.
+# Format: https://github.com/SaqibMehdi123/SkillAttest/blob/main/docs/GETTING_STARTED.md
+ignore:
+  - rule: ST-SEC-007
+    files:
+      - "09-infrastructure/lambda-labs/references/troubleshooting.md"
+    reason: "Quotes Lambda's own install command for Lambda Stack (wget lambdalabs.com/install-lambda-stack.sh | sh) from Lambda's documentation."
+  - rule: ST-SEC-007
+    files:
+      - "03-fine-tuning/unsloth/references/llms-full.md"
+    reason: "Mirror of Unsloth's documentation, which quotes Unsloth's own auto-install script piped to python."
+  - rule: ST-SEC-027
+    files:
+      - "03-fine-tuning/unsloth/references/llms-full.md"
+      - "03-fine-tuning/unsloth/references/llms-txt.md"
+    reason: "Mirror of Unsloth's documentation, which links to a rentry.org guide for merging LoRAs in llama.cpp."
