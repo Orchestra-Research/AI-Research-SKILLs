@@ -79,16 +79,19 @@ def code_execution_reward(prompts, completions, test_cases, **kwargs) -> List[fl
     Execute code and verify against test cases.
     Use for: Code generation tasks
 
+    test_cases holds one list of (input, expected_output) pairs per completion,
+    which is how GRPOTrainer passes a "test_cases" dataset column.
+
     Weight: 2.0
     """
     responses = [comp[0]['content'] for comp in completions]
     extracted_code = [extract_code_block(r) for r in responses]
 
     rewards = []
-    for code in extracted_code:
+    for code, cases in zip(extracted_code, test_cases):
         try:
             # Execute code (sandboxed!)
-            passed = run_test_cases(code, test_cases)
+            passed = run_test_cases(code, cases)
             rewards.append(2.0 if passed else 0.0)
         except:
             rewards.append(0.0)
