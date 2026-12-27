@@ -13,6 +13,7 @@ Categories:
 - Combined rewards (multi-objective)
 """
 
+import ast
 import re
 from typing import List, Any
 
@@ -165,6 +166,36 @@ def incremental_format_reward(completions, tags=['reasoning', 'answer'], **kwarg
             score -= len(extra) * 0.001
 
         rewards.append(score)
+
+    return rewards
+
+def code_block_format_reward(completions, **kwargs) -> List[float]:
+    """
+    Reward answers that put their code in a markdown code block.
+    Use for: Code generation, so that extract_code_block() finds the code
+
+    Weight: 0.5
+    """
+    responses = [comp[0]['content'] for comp in completions]
+    return [0.5 if extract_code_block(r).strip() else 0.0 for r in responses]
+
+def no_syntax_error_reward(completions, **kwargs) -> List[float]:
+    """
+    Reward code that parses as Python. The code is not executed.
+    Use for: Code generation, as an easier step before passing tests
+
+    Weight: 0.2
+    """
+    responses = [comp[0]['content'] for comp in completions]
+    rewards = []
+
+    for r in responses:
+        code = extract_code_block(r)
+        try:
+            ast.parse(code)
+            rewards.append(0.2 if code.strip() else 0.0)
+        except (SyntaxError, ValueError, RecursionError, MemoryError):
+            rewards.append(0.0)
 
     return rewards
 
