@@ -13,6 +13,7 @@ Categories:
 - Combined rewards (multi-objective)
 """
 
+import ast
 import re
 from typing import List, Any
 
@@ -78,16 +79,19 @@ def code_execution_reward(prompts, completions, test_cases, **kwargs) -> List[fl
     Execute code and verify against test cases.
     Use for: Code generation tasks
 
+    test_cases holds one list of (input, expected_output) pairs per completion,
+    which is how GRPOTrainer passes a "test_cases" dataset column.
+
     Weight: 2.0
     """
     responses = [comp[0]['content'] for comp in completions]
     extracted_code = [extract_code_block(r) for r in responses]
 
     rewards = []
-    for code in extracted_code:
+    for code, cases in zip(extracted_code, test_cases):
         try:
             # Execute code (sandboxed!)
-            passed = run_test_cases(code, test_cases)
+            passed = run_test_cases(code, cases)
             rewards.append(2.0 if passed else 0.0)
         except:
             rewards.append(0.0)
@@ -165,6 +169,36 @@ def incremental_format_reward(completions, tags=['reasoning', 'answer'], **kwarg
             score -= len(extra) * 0.001
 
         rewards.append(score)
+
+    return rewards
+
+def code_block_format_reward(completions, **kwargs) -> List[float]:
+    """
+    Reward answers that put their code in a markdown code block.
+    Use for: Code generation, so that extract_code_block() finds the code
+
+    Weight: 0.5
+    """
+    responses = [comp[0]['content'] for comp in completions]
+    return [0.5 if extract_code_block(r).strip() else 0.0 for r in responses]
+
+def no_syntax_error_reward(completions, **kwargs) -> List[float]:
+    """
+    Reward code that parses as Python. The code is not executed.
+    Use for: Code generation, as an easier step before passing tests
+
+    Weight: 0.2
+    """
+    responses = [comp[0]['content'] for comp in completions]
+    rewards = []
+
+    for r in responses:
+        code = extract_code_block(r)
+        try:
+            ast.parse(code)
+            rewards.append(0.2 if code.strip() else 0.0)
+        except (SyntaxError, ValueError, RecursionError, MemoryError):
+            rewards.append(0.0)
 
     return rewards
 
