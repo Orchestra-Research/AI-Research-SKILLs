@@ -226,11 +226,11 @@ model = MambaLMHeadModel.from_pretrained("state-spaces/mamba-2.8b")
 
 ## Advanced topics
 
-**Selective SSM**: See [references/selective-ssm.md](references/selective-ssm.md) for mathematical formulation, state-space equations, and how selectivity enables O(n) complexity.
+**Selective SSM**: See [references/architecture-details.md](references/architecture-details.md) for the selective state-space mechanism and how selectivity enables O(n) complexity.
 
-**Mamba-2 architecture**: See [references/mamba2-details.md](references/mamba2-details.md) for multi-head structure, tensor parallelism, and distributed training setup.
+**Mamba-2 architecture**: See [references/architecture-details.md](references/architecture-details.md) for model-size details and the Mamba-2 paper reference.
 
-**Performance optimization**: See [references/performance.md](references/performance.md) for hardware-aware design, CUDA kernels, and memory efficiency techniques.
+**Performance**: See [references/benchmarks.md](references/benchmarks.md) for inference speed, memory usage, and throughput benchmarks.
 
 ## Hardware requirements
 
