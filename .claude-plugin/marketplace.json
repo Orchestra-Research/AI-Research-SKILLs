@@ -164,6 +164,7 @@
       "strict": false,
       "skills": [
         "./13-mlops/mlflow",
+        "./13-mlops/swanlab",
         "./13-mlops/tensorboard",
         "./13-mlops/weights-and-biases"
       ]
@@ -174,6 +175,7 @@
       "source": "./",
       "strict": false,
       "skills": [
+        "./14-agents/a-evolve",
         "./14-agents/autogpt",
         "./14-agents/crewai",
         "./14-agents/langchain",
